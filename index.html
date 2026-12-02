@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskClass - Portal Escolar</title>
+    <style>
+        :root {
+            --sidebar-bg: #0f172a;
+            --sidebar-hover: #1e293b;
+            --accent: #2563eb;
+            --bg-color: #f1f5f9;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border-color: #e2e8f0;
+            --radius: 10px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            min-height: 100vh;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* TELA DE LOGIN */
+        .login-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+            padding: 20px;
+        }
+
+        .login-card {
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 16px;
+            width: 100%;
+            max-width: 420px;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.3);
+            text-align: center;
+        }
+
+        /* EMBLEMA ELEGANTE PARA A LOGO NO LOGIN */
+        .login-logo {
+            max-width: 210px;
+            margin-bottom: 15px;
+            background-color: #000000;
+            padding: 10px 18px;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+        }
+
+        .login-card p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 25px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            font-size: 0.85rem;
+            margin-bottom: 8px;
+            color: #0f172a;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid var(--border-color);
+            border-radius: var(--radius);
+            font-size: 0.95rem;
+            outline: none;
+            background: #f8fafc;
+        }
+
+        .form-group input:focus, .form-group select:focus {
+            border-color: var(--accent);
+            background: #fff;
+        }
+
+        .btn-primary {
+            width: 100%;
+            padding: 14px;
+            background: var(--accent);
+            color: white;
+            border: none;
+            border-radius: var(--radius);
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .btn-primary:hover {
+            background: #1d4ed8;
+        }
+
+        /* LAYOUT DASHBOARD COM MENU LATERAL */
+        .app-layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        aside {
+            width: 260px;
+            background-color: var(--sidebar-bg);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            position: fixed;
+            height: 100vh;
+            left: 0;
+            top: 0;
+            box-shadow: 4px 0 10px rgba(0,0,0,0.05);
+        }
+
+        .sidebar-brand {
+            padding: 20px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            text-align: center;
+        }
+
+        .sidebar-logo {
+            max-width: 170px;
+        }
+
+        .sidebar-menu {
+            list-style: none;
+            padding: 20px 10px;
+            flex-grow: 1;
+        }
+
+        .sidebar-menu li {
+            padding: 12px 16px;
+            margin-bottom: 5px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: #94a3b8;
+            transition: all 0.2s;
+        }
+
+        .sidebar-menu li:hover, .sidebar-menu li.ativo {
+            background-color: var(--sidebar-hover);
+            color: white;
+        }
+
+        .sidebar-menu li.ativo {
+            background-color: var(--accent);
+        }
+
+        .sidebar-footer {
+            padding: 20px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            font-size: 0.85rem;
+            color: #64748b;
+        }
+
+        .main-content {
+            margin-left: 260px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .top-navbar {
+            background: white;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .top-navbar-info h3 {
+            font-size: 1.1rem;
+            color: var(--text-main);
+        }
+
+        .top-navbar-info p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .user-badge-area {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        /* ESTILO DO BOTÃO DE COMANDO DE VOZ */
+        #btn-voz {
+            background: #e0f2fe;
+            color: #0369a1;
+            border: 1px solid #bae6fd;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        #btn-voz:hover {
+            background: #bae6fd;
+        }
+
+        #seletor-serie-topo {
+            padding: 6px 12px;
+            border-radius: 6px;
+            border: 1px solid var(--border-color);
+            font-weight: 600;
+            background: #f8fafc;
+            cursor: pointer;
+        }
+
+        #btn-sair {
+            background: #fee2e2;
+            color: #b91c1c;
+            border: none;
+            padding: 6px 14px;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .content-body {
+            padding: 30px;
+            flex-grow: 1;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 20px;
+            border-radius: var(--radius);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+            border-left: 4px solid var(--accent);
+        }
+
+        .stat-card span {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        .stat-card h2 {
+            font-size: 1.6rem;
+            color: var(--text-main);
+            margin-top: 5px;
+        }
+
+        .panel-box {
+            background: white;
+            padding: 25px;
+            border-radius: var(--radius);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+            margin-bottom: 25px;
+        }
+
+        .panel-box h3 {
+            font-size: 1.1rem;
+            color: var(--text-main);
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .full-width {
+            grid-column: span 2;
+        }
+
+        .task-card {
+            background: white;
+            padding: 20px;
+            border-radius: var(--radius);
+            margin-bottom: 15px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+            border: 1px solid var(--border-color);
+            border-left: 5px solid var(--accent);
+        }
+
+        .task-card.passado {
+            border-left-color: var(--text-muted);
+            background: #f8fafc;
+            opacity: 0.85;
+        }
+
+        .task-topo {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 8px;
+        }
+
+        .tag-materia {
+            background: #e0f2fe;
+            color: #0369a1;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .tag-data {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-left: 10px;
+            font-weight: 600;
+        }
+
+        .task-desc {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            margin: 10px 0;
+        }
+
+        .checklist-box {
+            background: #f8fafc;
+            border: 1px solid var(--border-color);
+            padding: 12px;
+            border-radius: 6px;
+            margin-top: 10px;
+        }
+
+        .check-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.9rem;
+            margin-top: 6px;
+            cursor: pointer;
+        }
+
+        .btn-excluir {
+            background: #fee2e2;
+            color: #b91c1c;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .mural-card {
+            background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+            border-left: 5px solid #2563eb;
+            padding: 20px;
+            border-radius: var(--radius);
+            margin-bottom: 15px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+        }
+        .mural-card h4 {
+            color: #1e40af;
+            font-size: 1.1rem;
+            margin-bottom: 8px;
+        }
+        .mural-card p {
+            color: #334155;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+        .mural-card span {
+            display: inline-block;
+            margin-top: 10px;
+            font-size: 0.85rem;
+            color: #64748b;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- TELA DE LOGIN -->
+    <div id="tela-login" class="login-container">
+        <div class="login-card">
+            <img src="logo.png" alt="TaskClass Logo" class="login-logo">
+            <p>Portal Acadêmico Integrado</p>
+            <form id="form-login">
+                <div class="form-group">
+                    <label>Tipo de Acesso</label>
+                    <select id="login-perfil" onchange="mudarCampoIdentificacao()">
+                        <option value="aluno">Aluno</option>
+                        <option value="gestao">Gestão Escolar</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label id="label-identificacao">E-mail Institucional</label>
+                    <input type="text" id="login-id" placeholder="aluno@escola.com" required>
+                </div>
+                <div class="form-group">
+                    <label>Senha</label>
+                    <input type="password" placeholder="••••••••" required>
+                </div>
+                <div class="form-group" id="grupo-serie">
+                    <label>Série / Turma</label>
+                    <select id="login-serie">
+                        <option value="3ano">3º Ano - Ensino Médio</option>
+                        <option value="2ano">2º Ano - Ensino Médio</option>
+                        <option value="1ano">1º Ano - Ensino Médio</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn-primary">Acessar Sistema</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- SISTEMA PRINCIPAL COM MENU LATERAL -->
+    <div id="sistema-principal" class="app-layout hidden">
+        
+        <aside>
+            <div class="sidebar-brand">
+                <img src="logo.png" alt="TaskClass Logo" class="sidebar-logo">
+            </div>
+            <ul class="sidebar-menu">
+                <li id="aba-btn-visao" class="ativo" onclick="mudarAba('visao')">📊 Visão Geral</li>
+                <li id="aba-btn-mural" onclick="mudarAba('mural')">📢 Mural de Avisos</li>
+                <li id="aba-btn-cronograma" onclick="mudarAba('cronograma')">📅 Cronograma Ativo</li>
+                <li id="aba-btn-gestao" class="hidden" onclick="mudarAba('gestao')">⚙️ Painel da Gestão</li>
+                <li id="aba-btn-historico" onclick="mudarAba('historico')">📂 Histórico Escolar</li>
+            </ul>
+            <div class="sidebar-footer">
+                TaskClass &copy; 2026
+            </div>
+        </aside>
+
+        <div class="main-content">
+            <div class="top-navbar">
+                <div class="top-navbar-info">
+                    <h3 id="titulo-pagina">Visão Geral do Sistema</h3>
+                    <p id="info-usuario">Carregando...</p>
+                </div>
+                <div class="user-badge-area">
+                    <!-- BOTÃO DE COMANDO DE VOZ PARA A MATÉRIA DE IA -->
+                    <button id="btn-voz" title="Comando de Voz">🎤 Comando de Voz</button>
+                    <select id="seletor-serie-topo">
+                        <option value="3ano">3º Ano</option>
+                        <option value="2ano">2º Ano</option>
+                        <option value="1ano">1º Ano</option>
+                    </select>
+                    <button id="btn-sair">Sair</button>
+                </div>
+            </div>
+
+            <div class="content-body">
+                
+                <div id="aba-visao" class="conteudo-aba">
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <span>Atividades Vigentes</span>
+                            <h2 id="stat-vigentes">0</h2>
+                        </div>
+                        <div class="stat-card">
+                            <span>Prazos Próximos (7 dias)</span>
+                            <h2 id="stat-proximas">0</h2>
+                        </div>
+                        <div class="stat-card">
+                            <span>Itens no Histórico</span>
+                            <h2 id="stat-passadas">0</h2>
+                        </div>
+                    </div>
+
+                    <div class="panel-box">
+                        <h3>⚠️ Prazos Próximos Importantes</h3>
+                        <div id="area-lembretes"></div>
+                    </div>
+                </div>
+
+                <div id="aba-mural" class="conteudo-aba hidden">
+                    <h3 style="font-size: 1.2rem; color: #0f172a; margin-bottom: 20px;">📢 Mural de Comunicados da Coordenação e Professores</h3>
+                    <div id="lista-mural-avisos">
+                        <p style="color:#64748b; font-size:0.9rem;">Carregando avisos...</p>
+                    </div>
+                </div>
+
+                <div id="aba-cronograma" class="conteudo-aba hidden">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                        <h3 style="font-size: 1.2rem; color: #0f172a;">Cronograma e Atividades Vigentes</h3>
+                        <div style="display: flex; gap: 10px;">
+                            <input type="date" id="filtro-data" style="padding: 6px 10px; border: 1px solid var(--border-color); border-radius: 6px;">
+                            <button type="button" id="btn-limpar-filtro" class="btn-excluir" style="background:#e2e8f0; color:#334155;">Ver Todos</button>
+                        </div>
+                    </div>
+                    <div id="lista-tarefas"></div>
+                </div>
+
+                <div id="aba-gestao" class="conteudo-aba hidden">
+                    <div class="panel-box" style="border-top: 4px solid var(--accent);">
+                        <h3>⚙️ Painel de Publicação da Gestão Escolar</h3>
+                        <form id="form-tarefa" class="form-grid">
+                            <div class="form-group">
+                                <label>Tipo de Publicação</label>
+                                <select id="tarefa-materia" required>
+                                    <option value="AVISO">📢 Aviso / Comunicado (Vai para o Mural)</option>
+                                    <option value="Matemática">Matemática (Cronograma)</option>
+                                    <option value="Português">Português (Cronograma)</option>
+                                    <option value="História">História (Cronograma)</option>
+                                    <option value="Geografia">Geografia (Cronograma)</option>
+                                    <option value="Ciências / Biologia">Ciências / Biologia (Cronograma)</option>
+                                    <option value="Trabalho TCC">Trabalho TCC (Cronograma)</option>
+                                    <option value="Coordenação">Coordenação Escolar (Cronograma)</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Título da Publicação</label>
+                                <input type="text" id="tarefa-titulo" placeholder="Ex: Reunião de Pais, Entrega de Prova" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Data de Referência</label>
+                                <input type="date" id="tarefa-data" required>
+                            </div>
+                            <div class="form-group full-width">
+                                <label>Descrição ou Conteúdo Completo</label>
+                                <input type="text" id="tarefa-desc" placeholder="Detalhes para os alunos..." required>
+                            </div>
+                            <div class="form-group full-width">
+                                <label>Checklist (Apenas para tarefas - Itens separados por vírgula)</label>
+                                <input type="text" id="tarefa-checklist" placeholder="Ex: Trazer livro, Ler pág. 10">
+                            </div>
+                            <div class="full-width">
+                                <button type="submit" class="btn-primary">Publicar no Sistema da Turma</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <div id="aba-historico" class="conteudo-aba hidden">
+                    <h3 style="font-size: 1.2rem; color: #0f172a; margin-bottom: 20px;">Histórico (Atividades e Avisos Encerrados)</h3>
+                    <div id="lista-passados"></div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function mudarAba(abaId) {
+            document.querySelectorAll('.conteudo-aba').forEach(el => el.classList.add('hidden'));
+            document.querySelectorAll('.sidebar-menu li').forEach(el => el.classList.remove('ativo'));
+
+            document.getElementById(`aba-${abaId}`).classList.remove('hidden');
+            document.getElementById(`aba-btn-${abaId}`).classList.add('ativo');
+
+            const titulos = {
+                'visao': ['Visão Geral do Sistema', 'Resumo e indicadores gerais das turmas'],
+                'mural': ['Mural de Avisos', 'Fique por dentro dos comunicados oficiais'],
+                'cronograma': ['Cronograma Ativo', 'Acompanhe as atividades e prazos vigentes'],
+                'gestao': ['Painel da Gestão', 'Gerenciamento e publicações da instituição'],
+                'historico': ['Histórico Escolar', 'Registro de atividades e avisos encerrados']
+            };
+            document.getElementById('titulo-pagina').textContent = titulos[abaId][0];
+        }
+    </script>
+
+    <!-- WIDGET DE ACESSIBILIDADE VLIBRAS -->
+    <div vw class="enabled">
+        <div vw-access-button class="active"></div>
+        <div vw-plugin-wrapper>
+            <div class="vw-plugin-top-wrapper"></div>
+        </div>
+    </div>
+    <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+    <script>
+        new window.VLibras.Widget('https://vlibras.gov.br/app');
+    </script>
+
+    <script src="script.js"></script>
+</body>
+</html>
